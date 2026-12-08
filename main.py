@@ -21,6 +21,10 @@ Revision note: first draft ran 755 characters (over the 600 gate);
 compressed by trimming descriptors while keeping every threshold,
 routing rule, and fallback. Final count verified by running this
 program (see build report).
+
+Second revision (coordinator review): the gate check now also
+rejects carriage returns, so a stray CR can never turn the single
+line into a two-line entry on a strict judge.
 """
 
 import os
@@ -59,7 +63,7 @@ def main() -> int:
     if not text.strip():
         print("gate fail: whitespace only", file=sys.stderr)
         return 1
-    if "\n" in text:
+    if "\n" in text or "\r" in text:
         print("gate fail: not a single line", file=sys.stderr)
         return 1
     text.encode("utf-8")  # raises if not encodable
